@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Airdrop Eligibility Checker (Merkle Tree)</title>
+    <style>
+      :root { color-scheme: light dark; }
+      * { box-sizing: border-box; }
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 0; padding: 24px; background: #0e0f12; color: #e6e7ea; }
+      .container { max-width: 720px; margin: 0 auto; }
+      .card { background: #151821; border: 1px solid #262a36; border-radius: 12px; padding: 20px; }
+      h1 { margin: 0 0 12px; font-size: 22px; }
+      p.sub { margin: 0 0 16px; color: #a7adbb; }
+      label { display: block; font-weight: 600; margin: 16px 0 8px; }
+      input[type="text"] { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #31374a; background: #0f1117; color: #e6e7ea; outline: none; }
+      input[type="text"]:focus { border-color: #5865f2; box-shadow: 0 0 0 3px rgba(88,101,242,0.2); }
+      button { margin-top: 12px; padding: 10px 14px; border-radius: 10px; border: 1px solid #31374a; background: #1f2430; color: #e6e7ea; font-weight: 600; cursor: pointer; }
+      button:hover { border-color: #5865f2; background: #21283a; }
+      .meta { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 12px 0 0; }
+      .meta-item { display: grid; grid-template-columns: 140px 1fr; gap: 10px; align-items: center; }
+      code.kbd { padding: 6px 8px; border-radius: 8px; background: #0f1117; border: 1px solid #31374a; color: #b9c0d4; word-break: break-all; }
+      .result { margin-top: 16px; padding: 14px; border-radius: 10px; background: #10131a; border: 1px solid #293043; }
+      .ok { color: #33d17a; }
+      .bad { color: #ff6b6b; }
+      small { color: #8e96a9; }
+      footer { margin-top: 24px; color: #768099; }
+      a { color: #8ab4ff; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <h1>Airdrop Eligibility Checker</h1>
+        <p class="sub">Verify if an Ethereum address is eligible via a Merkle Tree proof.</p>
+
+        <div class="meta">
+          <div class="meta-item">
+            <div>Merkle Root</div>
+            <code id="merkleRoot" class="kbd">loading…</code>
+          </div>
+          <div class="meta-item">
+            <div>Eligible Addresses</div>
+            <code id="eligibleCount" class="kbd">0</code>
+          </div>
+        </div>
+
+        <label for="addr">Enter your Ethereum address</label>
+        <input id="addr" type="text" placeholder="0xYourAddress" autocomplete="off" />
+        <button id="checkBtn" type="button">Check Eligibility</button>
+
+        <div style="margin-top:12px">
+          <small>Try demo addresses:</small>
+          <div style="margin-top:6px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="demoAddr" data-addr="0x742d35Cc6634C0532925a3b844Bc454e4438f44e">0x742d…f44e</button>
+            <button type="button" class="demoAddr" data-addr="0x53d284357ec70cE289D6D64134DfAc8E511c8a3D">0x53d2…8a3D</button>
+          </div>
+        </div>
+
+        <div id="result" class="result" hidden></div>
+        <small>Note: This demo computes proofs in the browser using `merkletreejs`.</small>
+      </div>
+      <footer>
+        Built with <a href="https://www.npmjs.com/package/merkletreejs" target="_blank" rel="noreferrer">merkletreejs</a> and <a href="https://docs.ethers.org/v5/" target="_blank" rel="noreferrer">ethers.js</a>
+      </footer>
+    </div>
+
+    <!-- Ensure global alias for some libs that expect 'global' -->
+    <script>if (!window.global) { window.global = window; }</script>
+    <!-- Ethers v5 UMD -->
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    <!-- App logic (non-module) -->
+    <script src="./app.js"></script>
+  </body>
+  </html>
+
